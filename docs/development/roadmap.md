@@ -3,7 +3,7 @@
 | # | Milestone | Status |
 |---|---|---|
 | 0 | Project foundation | Complete |
-| 1 | Platform foundation: window, input, events, game loop, time | Not started |
+| 1 | Platform foundation: window, input, events, game loop, time | Complete - awaiting approval |
 | 2 | Graphics: renderer abstraction, textures, sprites, camera, ordering | Not started |
 | 3 | ECS and scene (registry, systems, JSON serialization) | Not started |
 | 4 | Engine systems: resources, physics, animation, audio | Not started |
@@ -16,7 +16,13 @@ errors remain, docs are updated, and a small example demonstrates it.
 
 ## Engineering TODO
 
-- [ ] M1: decide fixed-timestep accumulator policy (max catch-up steps) - ADR
-- [ ] Decide pygame-ce vs SDL3 bindings for windowing (ADR 0003 pending; current default pygame-ce)
-- [ ] Set up CI (optional, once a remote exists)
-- [x] Ruff configured (mypy still open)
+- [x] M1: fixed-timestep catch-up policy (ADR 0004)
+- [x] Ruff configured
+- [ ] Configure mypy (type hints are present but not machine-checked)
+- [ ] Decide pygame-ce vs SDL3 bindings long-term (ADR 0001 default: pygame-ce)
+- [ ] M2: window-to-renderer integration (surface/texture ownership) and VSync option
+- [ ] Higher-precision frame limiter (Windows `time.sleep` granularity ~1-15 ms)
+- [ ] Text input events (`TEXTINPUT`) - needed by the editor (M6)
+- [ ] Gamepad input
+- [ ] Per-frame Input snapshot if game code ever runs off the main thread
+- [ ] Set up CI (once a remote exists)

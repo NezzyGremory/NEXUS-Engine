@@ -27,13 +27,35 @@ engine/core/       Logger, settings, events, time, application loop
 5. **No speculative generality.** The ECS starts simple and is optimized only after
    profiling.
 
-## Current state (Milestone 0)
+## Current state (Milestone 1)
 
-Implemented: `engine.core.logger`. All other packages are empty placeholders
-(`__init__.py` only) reserving the planned structure.
+Implemented and tested:
+
+| Module | Purpose |
+|---|---|
+| `engine.core.logger` | Namespaced logging |
+| `engine.core.event` | `Event`, `EventBus` (ADR 0003) |
+| `engine.core.time` | `FrameClock`: delta, fixed-step accumulator, alpha, FPS (ADR 0004) |
+| `engine.core.settings` | `AppConfig` |
+| `engine.core.application` | `Application` lifecycle/main loop (ADR 0005) |
+| `engine.platform.window` / `headless` / `pygame_backend` / `factory` | Window interface and backends |
+| `engine.platform.events` / `keys` / `input` | Backend-independent events, key enums, input state |
+
+Frame flow:
+
+```
+Window.poll_events() --engine events--> EventBus.dispatch --> Input / Application / game code
+FrameClock.tick() --> fixed updates (0..N) --> update(dt) --> Window.present()
+```
+
+Note: `engine.core.application` is the composition root and depends on the abstract
+`engine.platform` interfaces; `engine.platform` depends on `engine.core.event`. There is
+no module-level cycle. Graphics, ECS, scenes, physics etc. are still empty packages.
 
 ## Deviations from the proposed layout
 
 - Python package is `engine`; the `nexus` import used in the scripting example
   (`from nexus import Script`) will be a thin facade added in Milestone 5
   (see ADR 0002).
+- `examples/window_demo/` added for Milestone 1 (the `basic_2d_game` slot is reserved
+  for the final example).
