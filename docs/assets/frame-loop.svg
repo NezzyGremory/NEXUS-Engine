@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1006 190" width="1006" height="190" role="img" aria-label="NEXUS frame loop: events, input, fixed update, update, render, present">
+<rect width="100%" height="100%" rx="14" fill="#0d1020"/>
+<text x="24" y="30" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#8e98c7" letter-spacing="2">ONE FRAME OF THE MAIN LOOP</text>
+<line x1="83.0" y1="128" x2="923.0" y2="128" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1.2s" repeatCount="indefinite"/></line>
+<g>
+<rect x="24" y="52" width="118" height="64" rx="10" fill="#171c36" stroke="#4f8cff" stroke-width="2"><animate attributeName="fill" values="#171c36;#4f8cff;#171c36;#171c36" keyTimes="0;0.06;0.2;1" dur="7.0s" begin="0.00s" repeatCount="indefinite"/></rect>
+<text x="83.0" y="81.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Window</text>
+<text x="83.0" y="97.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">events</text>
+<text x="83.0" y="150" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#8e98c7">1</text>
+</g>
+<g>
+<rect x="164" y="52" width="118" height="64" rx="10" fill="#171c36" stroke="#2ec4b6" stroke-width="2"><animate attributeName="fill" values="#171c36;#2ec4b6;#171c36;#171c36" keyTimes="0;0.06;0.2;1" dur="7.0s" begin="1.00s" repeatCount="indefinite"/></rect>
+<text x="223.0" y="89.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">EventBus</text>
+<text x="223.0" y="150" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#8e98c7">2</text>
+</g>
+<g>
+<rect x="304" y="52" width="118" height="64" rx="10" fill="#171c36" stroke="#2ec4b6" stroke-width="2"><animate attributeName="fill" values="#171c36;#2ec4b6;#171c36;#171c36" keyTimes="0;0.06;0.2;1" dur="7.0s" begin="2.00s" repeatCount="indefinite"/></rect>
+<text x="363.0" y="81.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Input</text>
+<text x="363.0" y="97.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">state</text>
+<text x="363.0" y="150" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#8e98c7">3</text>
+</g>
+<g>
+<rect x="444" y="52" width="118" height="64" rx="10" fill="#171c36" stroke="#ffd166" stroke-width="2"><animate attributeName="fill" values="#171c36;#ffd166;#171c36;#171c36" keyTimes="0;0.06;0.2;1" dur="7.0s" begin="3.00s" repeatCount="indefinite"/></rect>
+<text x="503.0" y="81.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Fixed</text>
+<text x="503.0" y="97.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">update</text>
+<text x="503.0" y="150" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#8e98c7">4</text>
+</g>
+<g>
+<rect x="584" y="52" width="118" height="64" rx="10" fill="#171c36" stroke="#ffd166" stroke-width="2"><animate attributeName="fill" values="#171c36;#ffd166;#171c36;#171c36" keyTimes="0;0.06;0.2;1" dur="7.0s" begin="4.00s" repeatCount="indefinite"/></rect>
+<text x="643.0" y="89.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Update</text>
+<text x="643.0" y="150" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#8e98c7">5</text>
+</g>
+<g>
+<rect x="724" y="52" width="118" height="64" rx="10" fill="#171c36" stroke="#ef476f" stroke-width="2"><animate attributeName="fill" values="#171c36;#ef476f;#171c36;#171c36" keyTimes="0;0.06;0.2;1" dur="7.0s" begin="5.00s" repeatCount="indefinite"/></rect>
+<text x="783.0" y="81.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Render</text>
+<text x="783.0" y="97.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">commands</text>
+<text x="783.0" y="150" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#8e98c7">6</text>
+</g>
+<g>
+<rect x="864" y="52" width="118" height="64" rx="10" fill="#171c36" stroke="#ef476f" stroke-width="2"><animate attributeName="fill" values="#171c36;#ef476f;#171c36;#171c36" keyTimes="0;0.06;0.2;1" dur="7.0s" begin="6.00s" repeatCount="indefinite"/></rect>
+<text x="923.0" y="89.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Present</text>
+<text x="923.0" y="150" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#8e98c7">7</text>
+</g>
+<circle r="7" fill="#ffffff"><animateMotion dur="7.0s" repeatCount="indefinite" path="M83.0,128 L923.0,128"/></circle>
+<circle r="14" fill="#ffffff" opacity="0.18"><animateMotion dur="7.0s" repeatCount="indefinite" path="M83.0,128 L923.0,128"/></circle>
+<text x="503.0" y="172" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#6f79a8">fixed update runs 0..N times per frame (capped) - render receives the interpolation alpha</text>
+</svg>

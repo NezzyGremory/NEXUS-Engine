@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+from engine.graphics.color import Color
 
 
 @dataclass(slots=True)
@@ -21,6 +23,7 @@ class AppConfig:
     max_frame_delta: float = 0.25
     max_catchup_steps: int = 5
     target_fps: int = 60
+    clear_color: Color = field(default_factory=lambda: Color(24, 26, 32))
 
     def __post_init__(self) -> None:
         if self.width <= 0 or self.height <= 0:

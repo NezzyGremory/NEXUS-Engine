@@ -3,21 +3,26 @@
 Frame order::
 
     clock.tick -> input.begin_frame -> poll window events -> dispatch events
-      -> (quit requested? stop) -> fixed updates (0..N) -> update -> present
-      -> frame limiter
+      -> (quit requested? stop) -> fixed updates (0..N) -> update
+      -> renderer.begin_frame + clear -> on_render -> renderer.end_frame
+      -> window.present -> frame limiter
+
+Initialisation order: window.open -> renderer.initialize -> on_init.
+Shutdown order: on_shutdown -> renderer.shutdown -> window.close.
 
 Error policy
 ------------
-* Failure during initialisation (window creation, ``on_init``) is wrapped in
+* Failure during initialisation (window creation, renderer, ``on_init``) is wrapped in
   :class:`ApplicationInitError`; whatever was set up is torn down.
-* An exception from ``on_fixed_update``/``on_update`` is logged, the application
+* An exception from ``on_fixed_update``/``on_update``/``on_render`` is logged, the application
   shuts down cleanly, and the original exception is re-raised to the caller
   (fail loudly; never continue with undefined game state).
 * An exception from ``on_shutdown`` is logged but never masks an earlier error.
 * ``on_shutdown`` runs only if ``on_init`` completed successfully.
 
-The application depends on the abstract :class:`~engine.platform.window.Window`,
-never on pygame; the backend is chosen via config or injected.
+The application depends on the abstract :class:`~engine.platform.window.Window`
+and :class:`~engine.graphics.renderer.Renderer`, never on pygame; the backend is chosen
+via config or injected.
 """
 
 from __future__ import annotations
@@ -30,6 +35,8 @@ from engine.core.event import EventBus
 from engine.core.logger import get_logger
 from engine.core.settings import AppConfig
 from engine.core.time import FrameClock
+from engine.graphics.factory import create_renderer
+from engine.graphics.renderer import Renderer
 from engine.platform.events import WindowCloseRequested
 from engine.platform.factory import create_window
 from engine.platform.input import Input
@@ -63,6 +70,7 @@ class Application:
         clock: FrameClock | None = None,
         bus: EventBus | None = None,
         input: Input | None = None,
+        renderer: Renderer | None = None,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self.config = config or AppConfig()
@@ -74,6 +82,7 @@ class Application:
         )
         self.bus = bus or EventBus()
         self.input = input or Input()
+        self.renderer = renderer if renderer is not None else create_renderer(self.config.backend)
         self._sleep = sleep
         self._state = AppState.CREATED
         self._quit_requested = False
@@ -87,6 +96,12 @@ class Application:
 
     def on_update(self, dt: float) -> None:
         """Called once per frame with the variable (clamped) delta time."""
+
+    def on_render(self, renderer: Renderer, alpha: float) -> None:
+        """Called once per frame between ``begin_frame`` (already cleared) and ``end_frame``.
+
+        ``alpha`` (0..1) is the fixed-step interpolation factor for smooth motion.
+        """
 
     def on_shutdown(self) -> None:
         """Called once while shutting down, after a successful ``on_init``."""
@@ -128,6 +143,7 @@ class Application:
             self.input.attach(self.bus)
             self.bus.subscribe(WindowCloseRequested, self._on_close_requested)
             self.window.open(cfg.title, cfg.width, cfg.height, cfg.resizable)
+            self.renderer.initialize(self.window)
             self.on_init()
         except Exception as exc:
             _log.exception("Application initialisation failed")
@@ -154,6 +170,11 @@ class Application:
             while clock.consume_fixed_step():
                 self.on_fixed_update(clock.fixed_dt)
             self.on_update(clock.delta_time)
+
+            self.renderer.begin_frame()
+            self.renderer.clear(cfg.clear_color)
+            self.on_render(self.renderer, clock.alpha)
+            self.renderer.end_frame()
             self.window.present()
 
             frames += 1
@@ -177,6 +198,7 @@ class Application:
         _log.info("Application stopped after %d frames", self.clock.frame_count)
 
     def _teardown_platform(self) -> None:
+        self.renderer.shutdown()
         self.input.detach()
         self.bus.unsubscribe(WindowCloseRequested, self._on_close_requested)
         self.window.close()

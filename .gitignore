@@ -1,13 +1,29 @@
-.venv/
+# Python
 __pycache__/
-*.pyc
-.pytest_cache/
-.coverage
-htmlcov/
+*.py[cod]
+*.egg-info/
 build/
 dist/
 *.spec
-*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Test, coverage and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Runtime artifacts
 logs/
+*.log
 imgui.ini
+
+# Claude Code (local AI assistant instructions and settings - not part of the project)
+/CLAUDE.md
+CLAUDE.local.md
 .claude/

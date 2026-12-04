@@ -124,6 +124,15 @@ class PygameWindow(Window):
         return self._surface is not None
 
     @property
+    def surface(self) -> pygame.Surface:
+        """The display surface (pygame-specific; used by the pygame renderer)."""
+        if self._surface is None:
+            raise WindowError("window is not open")
+        # Re-query: the surface object can be replaced when the window is resized.
+        current = pygame.display.get_surface()
+        return current if current is not None else self._surface
+
+    @property
     def size(self) -> tuple[int, int]:
         if self._surface is None:
             return (0, 0)
